@@ -1,0 +1,6 @@
+{
+  "name": "Project Vote 18",
+  "description": "Citizen Electoral Registration & Electronic Voting Portal — educational civic platform for voter ID registration, biometric verification simulation, and electronic ballot casting.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

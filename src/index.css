@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-devanagari {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+/* Biometric Scanner Animations */
+@keyframes bio-square-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bio-square-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes bio-circle-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bio-scan-line {
+  0%,
+  100% {
+    transform: translateY(-64px);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(64px);
+    opacity: 1;
+  }
+}
+
+@keyframes bio-fingerprint-cycle {
+  0% {
+    color: #7dd3fc;
+    transform: scale(0.97);
+  }
+  25% {
+    color: #a5b4fc;
+    transform: scale(1.02);
+  }
+  50% {
+    color: #fde68a;
+    transform: scale(0.98);
+  }
+  75% {
+    color: #6ee7b7;
+    transform: scale(1.03);
+  }
+  100% {
+    color: #7dd3fc;
+    transform: scale(0.97);
+  }
+}
+
+.animate-bio-square-cw {
+  animation:
+    bio-square-cw 14s linear infinite,
+    bio-flag-border-a 4.5s ease-in-out infinite;
+}
+
+.animate-bio-square-ccw {
+  animation:
+    bio-square-ccw 18s linear infinite,
+    bio-flag-border-b 5.5s ease-in-out infinite;
+}
+
+@keyframes bio-flag-border-a {
+  0% {
+    border-color: #c2410c;
+    box-shadow: 0 0 14px rgba(194, 65, 12, 0.45);
+  }
+  33% {
+    border-color: #f8fafc;
+    box-shadow: 0 0 14px rgba(15, 37, 74, 0.25);
+  }
+  66% {
+    border-color: #15803d;
+    box-shadow: 0 0 14px rgba(21, 128, 61, 0.45);
+  }
+  100% {
+    border-color: #c2410c;
+    box-shadow: 0 0 14px rgba(194, 65, 12, 0.45);
+  }
+}
+
+@keyframes bio-flag-border-b {
+  0% {
+    border-color: #14532d;
+    box-shadow: 0 0 14px rgba(20, 83, 45, 0.45);
+  }
+  33% {
+    border-color: #0b1f52;
+    box-shadow: 0 0 14px rgba(11, 31, 82, 0.4);
+  }
+  66% {
+    border-color: #ea580c;
+    box-shadow: 0 0 14px rgba(234, 88, 12, 0.45);
+  }
+  100% {
+    border-color: #14532d;
+    box-shadow: 0 0 14px rgba(20, 83, 45, 0.45);
+  }
+}
+
+.animate-bio-circle-cw {
+  animation: bio-circle-cw 10s linear infinite;
+}
+
+.animate-bio-scan-line {
+  animation: bio-scan-line 2.6s ease-in-out infinite;
+}
+
+.animate-bio-fingerprint {
+  animation: bio-fingerprint-cycle 4.8s ease-in-out infinite;
+}
+
+/* Moving Indian Tricolor Line Animation (travels forward left-to-right) */
+@keyframes tricolor-line-flow {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-tricolor-line {
+  background: linear-gradient(
+    90deg,
+    #ff9933 0%,
+    #ff9933 14%,
+    #ffffff 22%,
+    #0b1f52 25%,
+    #ffffff 28%,
+    #138808 36%,
+    #138808 46%,
+    #ff9933 50%,
+    #ff9933 64%,
+    #ffffff 72%,
+    #0b1f52 75%,
+    #ffffff 78%,
+    #138808 86%,
+    #138808 96%,
+    #ff9933 100%
+  );
+  background-size: 200% 100%;
+  animation: tricolor-line-flow 1.3s linear infinite;
+}
+
+/* Print Isolation for EPIC Voter ID Card & VVPAT Audit Slip */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-voter-card,
+  #printable-voter-card *,
+  #printable-vote-slip,
+  #printable-vote-slip * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #printable-voter-card,
+  #printable-vote-slip {
+    position: fixed !important;
+    left: 50% !important;
+    top: 24px !important;
+    transform: translateX(-50%) !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
